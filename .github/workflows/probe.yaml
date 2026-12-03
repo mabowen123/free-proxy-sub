@@ -14,3 +14,5 @@ jobs:
             'https://bglyquhwuqaz.us-west-1.clawcloudrun.com/api/v1/subscribe?token=g6ra%21bujhj9vx%2Agyw4b-l1yh&target=clash&list=true' || true
           curl -sS -m 20 -o /dev/null -w 't.me:%{http_code}\n' 'https://t.me/s/jichang_list' || true
           curl -sS -m 20 -o /dev/null -w 'github:%{http_code}\n' 'https://api.github.com/' || true
+      - name: Verify nodes
+        run: python3 tools/verify_nodes.py
