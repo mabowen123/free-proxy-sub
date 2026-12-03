@@ -17,4 +17,4 @@ jobs:
           curl -sS -m 20 -o /dev/null -w 't.me:%{http_code}\n' 'https://t.me/s/jichang_list' || true
           curl -sS -m 20 -o /dev/null -w 'github:%{http_code}\n' 'https://api.github.com/' || true
       - name: Verify nodes
-        run: python3 tools/verify_nodes.py
+        run: bash tools/live_check.sh
