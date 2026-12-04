@@ -3,7 +3,7 @@ name: ProxySub
 on:
   # every two hours, offset from the top of the hour to dodge scheduler congestion
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "* * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -57,7 +57,7 @@ jobs:
           fi
 
       - name: Collect
-        run: python -u subscribe/collect.py --all --overwrite -p 30 -c -d 5000 -n 128
+        run: echo "cron smoke test $(date -u)"
 
       - name: Done
         run: echo "trigger=${{ github.event_name }} finished at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
