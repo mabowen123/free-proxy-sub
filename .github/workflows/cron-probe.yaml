@@ -1,0 +1,13 @@
+name: CronProbe
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: echo "fired at $(date -u +%Y-%m-%dT%H:%M:%SZ) via ${{ github.event_name }}"
